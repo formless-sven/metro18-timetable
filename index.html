@@ -111,6 +111,28 @@
   .bottombar button{flex:1;height:100%;font-size:17px;letter-spacing:.02em;font-weight:600;border:0;border-radius:var(--r-pill);background:transparent;color:var(--tab-text);cursor:pointer;transition:all .35s var(--ease)}
   .bottombar button.on{background:var(--accent);color:#fff;font-weight:800}
   .bottombar button:active{transform:scale(.97)}
+
+  /* 整体动效优化：入场错峰、按压反馈、状态呼吸、展开过渡 */
+  header{animation:fadeUp .55s var(--ease) both}
+  .seg{animation:fadeUp .55s .05s var(--ease) both}
+  #dirs{animation:fadeUp .6s .1s var(--ease) both}
+  .walk{animation:fadeUp .6s .16s var(--ease) both}
+  .route{animation:fadeUp .6s .22s var(--ease) both}
+  details{animation:fadeUp .6s .28s var(--ease) both}
+  .foot{animation:fadeUp .6s .34s var(--ease) both}
+  .bottombar{animation:barUp .65s .2s var(--ease) both}
+  @keyframes barUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+  .seg button,.bottombar button,.walk button{transition:all .3s var(--ease)}
+  .seg button:active,.bottombar button:active{transform:scale(.96)}
+  .chip{transition:transform .25s var(--ease)}
+  .word{transition:background .45s var(--ease),color .45s var(--ease)}
+  .bigcd{transition:color .45s var(--ease)}
+  .bar i{transition:width 1s linear,background .45s var(--ease)}
+  .route .stop::before{transition:all .35s var(--ease)}
+  .route .stop.cur::before{animation:dotPulse 2s var(--ease) infinite}
+  @keyframes dotPulse{0%,100%{box-shadow:0 0 0 4px rgba(230,0,18,.16)}50%{box-shadow:0 0 0 8px rgba(230,0,18,.05)}}
+  details summary{transition:color .25s var(--ease)}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
