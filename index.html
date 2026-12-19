@@ -50,13 +50,13 @@
   .bar{height:10px;border-radius:var(--r-pill);background:var(--slab-well);margin-top:20px;overflow:hidden}
   .bar i{display:block;height:100%;border-radius:var(--r-pill);background:var(--ribbon);transition:width 1s linear}
   /* 两站之间：线路图式（起点实心红点 — 连线 — 终点空心环，站名在点下） */
-  .flow{display:flex;align-items:flex-start;gap:0;margin-top:22px;border-top:1px solid var(--slab-well);padding-top:20px}
-  .flow .end{display:flex;flex-direction:column;align-items:center;gap:7px;flex:none;max-width:96px}
+  .flow{display:flex;align-items:center;gap:0;margin-top:22px;border-top:1px solid var(--slab-well);padding-top:20px}
+  .flow .end{display:flex;flex-direction:row;align-items:center;gap:8px;flex:none}
   .flow .end em{font-style:normal;font-size:13px;white-space:nowrap;color:var(--slab-secondary);font-weight:600}
   .flow .end.dest em{color:var(--slab-text);font-weight:800}
   .flow .dot{width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(230,0,18,.16)}
   .flow .end.dest .dot{background:var(--slab);border:3px solid var(--slab-text);box-shadow:none;width:13px;height:13px}
-  .flow .track{flex:1;height:3px;border-radius:99px;background:var(--slab-well);margin:5px 10px 0;position:relative;overflow:hidden}
+  .flow .track{flex:1;height:3px;border-radius:99px;background:var(--slab-well);margin:0 12px;position:relative;overflow:hidden}
   .flow .track i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),#F5A623)}
   .flow-l .track i{background:linear-gradient(270deg,var(--accent),#F5A623)}
 .ticks{display:none}
@@ -260,17 +260,6 @@ function render(){
       if(chips)html+=`<div class="chips">${chips}</div>`;
     }else{
       html+=`<div class="main"><div class="state"><div class="word now">已停运</div><div class="cd">今日末班已过，明日首班 <b>${list[0].label}</b></div></div></div>`;
-    }
-    if(next){
-      const leaveSec=next.mins*60-walkMin*60;
-      const pad2=n=>String(n).padStart(2,"0");
-      const leaveLabel=pad2(Math.floor(leaveSec/3600))+":"+pad2(Math.floor(leaveSec%3600/60));
-      const dLeave=leaveSec-nowSec;
-      void 0&&0=dLeave>0
-        ?`最晚 <b>${leaveLabel}</b> 出门<br>还有 ${Math.floor(dLeave/60)} 分 ${pad2(dLeave%60)} 秒`
-        :`<b style="color:var(--acc)">现在就得出门</b><br>否则赶下一班`;
-    }else{
-      void 0&&0="今日已停运";
     }
     html+=`<div class="firstlast">首班 ${list[0].label} · 末班 ${list[list.length-1].label}${list[list.length-1].zone?"（区间车至霍营东）":""}</div>`;
     let rows="",curH=null,cells="";
