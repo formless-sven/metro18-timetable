@@ -82,10 +82,11 @@
   .route .stop::before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--canvas);border:2px solid var(--tertiary);margin:0 auto 5px;position:relative;z-index:1}
   .route .stop::after{content:"";position:absolute;top:4px;left:-50%;width:100%;height:2px;background:var(--hairline)}
   /* 线路方向流动动效：红色虚线沿行进方向流动 */
-  .route::before{content:"";position:absolute;top:12px;left:8px;right:8px;height:2px;z-index:0;background-image:repeating-linear-gradient(90deg,var(--accent) 0 8px,transparent 8px 18px);opacity:.55;animation:routeFlowR .7s linear infinite}
+  .route::before{content:"";position:absolute;top:11px;left:var(--flow-left,0);width:var(--flow-width,100%);height:3px;border-radius:99px;z-index:0;background:var(--ribbon);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 19px);mask-image:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 19px);animation:routeFlowR .7s linear infinite}
+  .route.flow-l::before{background:linear-gradient(270deg,var(--effort-easy),var(--effort-steady),var(--accent))}
   .route.flow-l::before{animation-name:routeFlowL}
-  @keyframes routeFlowR{from{background-position:0 0}to{background-position:18px 0}}
-  @keyframes routeFlowL{from{background-position:0 0}to{background-position:-18px 0}}
+  @keyframes routeFlowR{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:19px 0;mask-position:19px 0}}
+  @keyframes routeFlowL{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:-19px 0;mask-position:-19px 0}}
   @media (prefers-reduced-motion:reduce){.route::before{animation:none}}
   .route .stop:first-child::after{display:none}
   .route .stop.cur{color:var(--text);font-weight:700}
@@ -186,7 +187,10 @@ document.getElementById("btnWeekend").onclick=()=>{dayType="weekend";render();};
 const ROUTE=["马连洼","上地软件园","东北旺","龙泽西","回龙观西大街","文华路","回龙观东大街","霍营东","天通苑","太平庄","天通苑东"];
 function renderRoute(){
   const keep={"回龙观西大街":"马连洼","上地软件园":"天通苑东"};
-  const _r=document.getElementById("route");_r.className="route "+(station==="回龙观西大街"?"flow-l":"flow-r");_r.innerHTML=ROUTE.map(st=>
+  const _r=document.getElementById("route");_r.className="route "+(station==="回龙观西大街"?"flow-l":"flow-r");
+  const _ci=ROUTE.indexOf(station),_di=ROUTE.indexOf(keep[station]),_n=ROUTE.length;
+  _r.style.setProperty("--flow-left",(Math.min(_ci,_di)+.5)/_n*100+"%");
+  _r.style.setProperty("--flow-width",Math.abs(_di-_ci)/_n*100+"%");_r.innerHTML=ROUTE.map(st=>
     `<div class="stop${st===station?" cur":st===keep[station]?" dest":""}">${st}</div>`).join("");
 }
 document.getElementById("walkMinus").onclick=()=>{walkMin=Math.max(0,walkMin-1);localStorage.setItem("m18_walk",walkMin);render();};
