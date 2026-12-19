@@ -49,20 +49,17 @@
   .nextline em{font-style:normal;color:var(--effort-hard);font-weight:700;font-size:14px}
   .bar{height:10px;border-radius:var(--r-pill);background:var(--slab-well);margin-top:20px;overflow:hidden}
   .bar i{display:block;height:100%;border-radius:var(--r-pill);background:var(--ribbon);transition:width 1s linear}
-  /* 流动方向线：effort ribbon 渐变 + 流动条纹，指引行进方向 */
-  .flow{display:flex;align-items:center;gap:14px;margin-top:22px;font-size:13px;border-top:1px solid var(--slab-well);padding-top:20px}
-  .flow .fs{color:var(--slab-secondary);font-weight:600;white-space:nowrap}
-  .flow .fd{color:var(--slab-text);font-weight:800;white-space:nowrap}
-  .flow .track{flex:1;height:12px;border-radius:var(--r-pill);background:var(--slab-well);position:relative;overflow:hidden}
-  .flow .track i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#E60012,#F5A623,#FFD60A,#F5A623,#E60012);background-size:100% 100%}
-        @keyframes gradFlowR{from{background-position:0% 0}to{background-position:200% 0}}
-  @keyframes gradFlowL{from{background-position:200% 0}to{background-position:0% 0}}
-    @keyframes flowR{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:24px 0;mask-position:24px 0}}
-  @keyframes flowL{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:-24px 0;mask-position:-24px 0}}
-        @media (prefers-reduced-motion:reduce){.flow .track i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#E60012,#F5A623,#FFD60A,#F5A623,#E60012);background-size:100% 100%}
-        @keyframes gradFlowR{from{background-position:0% 0}to{background-position:200% 0}}
-  @keyframes gradFlowL{from{background-position:200% 0}to{background-position:0% 0}}}
-  .ticks{display:none}
+  /* 两站之间：线路图式（起点实心红点 — 连线 — 终点空心环，站名在点下） */
+  .flow{display:flex;align-items:flex-start;gap:0;margin-top:22px;border-top:1px solid var(--slab-well);padding-top:20px}
+  .flow .end{display:flex;flex-direction:column;align-items:center;gap:7px;flex:none;max-width:96px}
+  .flow .end em{font-style:normal;font-size:13px;white-space:nowrap;color:var(--slab-secondary);font-weight:600}
+  .flow .end.dest em{color:var(--slab-text);font-weight:800}
+  .flow .dot{width:13px;height:13px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(230,0,18,.16)}
+  .flow .end.dest .dot{background:var(--slab);border:3px solid var(--slab-text);box-shadow:none;width:13px;height:13px}
+  .flow .track{flex:1;height:3px;border-radius:99px;background:var(--slab-well);margin:5px 10px 0;position:relative;overflow:hidden}
+  .flow .track i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),#F5A623)}
+  .flow-l .track i{background:linear-gradient(270deg,var(--accent),#F5A623)}
+.ticks{display:none}
   .note{color:var(--effort-hard);font-size:15px;font-weight:700;min-height:0;margin-top:14px;line-height:1.5}
   .chips{display:flex;gap:10px;margin-top:16px}
   .chip{flex:1;background:var(--slab-well);border:1px solid var(--slab-border);border-radius:var(--r-tile);padding:14px 6px 12px;font-size:22px;letter-spacing:-.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;font-stretch:condensed;color:var(--slab-text)}
@@ -256,7 +253,7 @@ function render(){
         <div class="bigcd ${cls}">${longWait?next.label.replace(":",'<span>:</span>'):mm+'<span>:</span>'+pad(ss)}</div>
         <div class="nextline">${longWait?`首班 <b>${next.label}</b> · 还有 ${Math.floor(mm/60)} 小时 ${mm%60} 分`:`下一班 <b>${next.label}</b>`}${next.zone?' <em>区间车 · 只到霍营东</em>':''}</div>
         <div class="bar"><i class="${cls}" style="width:${Math.round(frac*100)}%"></i></div>
-        <div class="flow ${dir==="马连洼"?"flow-l":"flow-r"}"><span class="fs">${station}</span><span class="track"><i></i></span><span class="fd">${dir}</span></div>
+        <div class="flow ${dir==="马连洼"?"flow-l":"flow-r"}"><span class="end cur"><i class="dot"></i><em>${station}</em></span><span class="track"><i></i></span><span class="end dest"><i class="dot"></i><em>${dir}</em></span></div>
       </div>`;
       const tickN=Math.max(1,Math.round(span/60));
       let ticks="";
