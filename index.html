@@ -34,7 +34,7 @@
   .to{display:flex;justify-content:space-between;align-items:center}
   .to .name{font-size:var(--cap);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--slab-tertiary)}
   .to .name small{display:none}
-  .freq{color:var(--slab-text);font-size:var(--meta);font-weight:600;background:var(--slab-well);border-radius:var(--r-pill);padding:5px 12px}
+  .freq{color:var(--slab-text);font-size:var(--meta);font-weight:600;background:var(--slab-well);border:1px solid var(--slab-border);border-radius:var(--r-pill);padding:5px 12px}
   .main{margin-top:14px}
   .state{margin-top:6px}.state .word{margin-bottom:14px}.state .cd{font-size:16px;color:var(--slab-secondary);line-height:1.6}.state .cd b{color:var(--slab-text);font-size:20px}
   .word{display:inline-block;font-size:14px;font-weight:700;color:#10140F;background:var(--effort-easy);border-radius:var(--r-pill);padding:6px 15px;letter-spacing:.06em}
@@ -54,18 +54,27 @@
   .flow .fs{color:var(--slab-secondary);font-weight:600;white-space:nowrap}
   .flow .fd{color:var(--slab-text);font-weight:800;white-space:nowrap}
   .flow .track{flex:1;height:12px;border-radius:var(--r-pill);background:var(--slab-well);position:relative;overflow:hidden}
-  .flow .track i{position:absolute;inset:0;background:var(--ribbon);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 12px,transparent 12px 24px);mask-image:repeating-linear-gradient(90deg,#000 0 12px,transparent 12px 24px);animation:flowR .8s linear infinite}
-  .flow-l .track i{animation-name:flowL;background:linear-gradient(270deg,var(--effort-easy),var(--effort-steady),var(--accent))}
-  @keyframes flowR{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:24px 0;mask-position:24px 0}}
+  .flow .track i{position:absolute;inset:0;border-radius:99px;background:var(--ribbon);overflow:hidden}
+  .flow .track i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);background-size:45% 100%;background-repeat:no-repeat;animation:hudSweepR 1.6s var(--ease) infinite}
+  .flow-l .track i{background:linear-gradient(270deg,var(--effort-easy),var(--effort-steady),var(--accent))}
+  .flow-l .track i::after{animation-name:hudSweepL}
+  @keyframes hudSweepR{from{background-position:-60% 0}to{background-position:160% 0}}
+  @keyframes hudSweepL{from{background-position:160% 0}to{background-position:-60% 0}}
+    @keyframes flowR{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:24px 0;mask-position:24px 0}}
   @keyframes flowL{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:-24px 0;mask-position:-24px 0}}
   .flow .track::after{content:"";position:absolute;top:50%;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;transform:translateY(-50%)}
   .flow-r .track::after{right:5px;border-left:8px solid var(--accent)}
   .flow-l .track::after{left:5px;border-right:8px solid var(--accent)}
-  @media (prefers-reduced-motion:reduce){.flow .track i{animation:none}}
+  @media (prefers-reduced-motion:reduce){.flow .track i{position:absolute;inset:0;border-radius:99px;background:var(--ribbon);overflow:hidden}
+  .flow .track i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);background-size:45% 100%;background-repeat:no-repeat;animation:hudSweepR 1.6s var(--ease) infinite}
+  .flow-l .track i{background:linear-gradient(270deg,var(--effort-easy),var(--effort-steady),var(--accent))}
+  .flow-l .track i::after{animation-name:hudSweepL}
+  @keyframes hudSweepR{from{background-position:-60% 0}to{background-position:160% 0}}
+  @keyframes hudSweepL{from{background-position:160% 0}to{background-position:-60% 0}}}
   .ticks{display:none}
   .note{color:var(--effort-hard);font-size:15px;font-weight:700;min-height:21px;margin-top:12px}
   .chips{display:flex;gap:8px;margin-top:14px}
-  .chip{flex:1;background:var(--slab-well);border-radius:var(--r-tile);padding:14px 6px 12px;font-size:22px;letter-spacing:-.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;font-stretch:condensed;color:var(--slab-text)}
+  .chip{flex:1;background:var(--slab-well);border:1px solid var(--slab-border);border-radius:var(--r-tile);padding:14px 6px 12px;font-size:22px;letter-spacing:-.5px;font-weight:700;font-variant-numeric:tabular-nums;text-align:center;font-stretch:condensed;color:var(--slab-text)}
   .chip small{color:var(--slab-tertiary);font-size:var(--cap);font-weight:600;letter-spacing:.09em;text-transform:uppercase;display:block;margin-top:4px}
   .chip.zone{color:var(--effort-hard);outline:1.5px solid var(--effort-hard)}
   .firstlast{color:var(--slab-tertiary);font-size:var(--meta);margin-top:14px}
@@ -82,12 +91,16 @@
   .route .stop::before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--canvas);border:2px solid var(--tertiary);margin:0 auto 5px;position:relative;z-index:1}
   .route .stop::after{content:"";position:absolute;top:4px;left:-50%;width:100%;height:2px;background:var(--hairline)}
   /* 线路方向流动动效：红色虚线沿行进方向流动 */
-  .route::before{content:"";position:absolute;top:11px;left:var(--flow-left,0);width:var(--flow-width,100%);height:3px;border-radius:99px;z-index:0;background:var(--ribbon);-webkit-mask-image:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 19px);mask-image:repeating-linear-gradient(90deg,#000 0 9px,transparent 9px 19px);animation:routeFlowR .7s linear infinite}
+  .route::before{content:"";position:absolute;top:11px;left:var(--flow-left,0);width:var(--flow-width,100%);height:3px;border-radius:99px;z-index:0;background:var(--ribbon)}
+  .route::after{content:"";position:absolute;top:11px;left:var(--flow-left,0);width:var(--flow-width,100%);height:3px;border-radius:99px;z-index:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:hudSweepR 1.8s var(--ease) infinite}
+  .route.flow-l::after{animation-name:hudSweepL}
   .route.flow-l::before{background:linear-gradient(270deg,var(--effort-easy),var(--effort-steady),var(--accent))}
   .route.flow-l::before{animation-name:routeFlowL}
   @keyframes routeFlowR{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:19px 0;mask-position:19px 0}}
   @keyframes routeFlowL{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:-19px 0;mask-position:-19px 0}}
-  @media (prefers-reduced-motion:reduce){.route::before{animation:none}}
+  @media (prefers-reduced-motion:reduce){.route::before{content:"";position:absolute;top:11px;left:var(--flow-left,0);width:var(--flow-width,100%);height:3px;border-radius:99px;z-index:0;background:var(--ribbon)}
+  .route::after{content:"";position:absolute;top:11px;left:var(--flow-left,0);width:var(--flow-width,100%);height:3px;border-radius:99px;z-index:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.9),transparent);background-size:40% 100%;background-repeat:no-repeat;animation:hudSweepR 1.8s var(--ease) infinite}
+  .route.flow-l::after{animation-name:hudSweepL}}
   .route .stop:first-child::after{display:none}
   .route .stop.cur{color:var(--text);font-weight:700}
   .route .stop.cur::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px rgba(230,0,18,.16)}
