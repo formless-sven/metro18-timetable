@@ -54,23 +54,16 @@
   .flow .fs{color:var(--slab-secondary);font-weight:600;white-space:nowrap}
   .flow .fd{color:var(--slab-text);font-weight:800;white-space:nowrap}
   .flow .track{flex:1;height:12px;border-radius:var(--r-pill);background:var(--slab-well);position:relative;overflow:hidden}
-  .flow .track i{position:absolute;inset:0;border-radius:99px;background:var(--ribbon);overflow:hidden}
-  .flow .track i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);background-size:45% 100%;background-repeat:no-repeat;animation:hudSweepR 1.6s var(--ease) infinite}
-  .flow-l .track i{background:linear-gradient(270deg,var(--effort-easy),var(--effort-steady),var(--accent))}
-  .flow-l .track i::after{animation-name:hudSweepL}
-  @keyframes hudSweepR{from{background-position:-60% 0}to{background-position:160% 0}}
-  @keyframes hudSweepL{from{background-position:160% 0}to{background-position:-60% 0}}
+  .flow .track i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#E60012,#F5A623,#FFD60A,#F5A623,#E60012);background-size:200% 100%;animation:gradFlowR 2.2s linear infinite}
+    .flow-l .track i{animation-name:gradFlowL}
+    @keyframes gradFlowR{from{background-position:0% 0}to{background-position:200% 0}}
+  @keyframes gradFlowL{from{background-position:200% 0}to{background-position:0% 0}}
     @keyframes flowR{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:24px 0;mask-position:24px 0}}
   @keyframes flowL{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:-24px 0;mask-position:-24px 0}}
-  .flow .track::after{content:"";position:absolute;top:50%;width:0;height:0;border-top:5px solid transparent;border-bottom:5px solid transparent;transform:translateY(-50%)}
-  .flow-r .track::after{right:5px;border-left:8px solid var(--accent)}
-  .flow-l .track::after{left:5px;border-right:8px solid var(--accent)}
-  @media (prefers-reduced-motion:reduce){.flow .track i{position:absolute;inset:0;border-radius:99px;background:var(--ribbon);overflow:hidden}
-  .flow .track i::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent,rgba(255,255,255,.85),transparent);background-size:45% 100%;background-repeat:no-repeat;animation:hudSweepR 1.6s var(--ease) infinite}
-  .flow-l .track i{background:linear-gradient(270deg,var(--effort-easy),var(--effort-steady),var(--accent))}
-  .flow-l .track i::after{animation-name:hudSweepL}
-  @keyframes hudSweepR{from{background-position:-60% 0}to{background-position:160% 0}}
-  @keyframes hudSweepL{from{background-position:160% 0}to{background-position:-60% 0}}}
+        @media (prefers-reduced-motion:reduce){.flow .track i{position:absolute;inset:0;border-radius:99px;background:linear-gradient(90deg,#E60012,#F5A623,#FFD60A,#F5A623,#E60012);background-size:200% 100%;animation:gradFlowR 2.2s linear infinite}
+    .flow-l .track i{animation-name:gradFlowL}
+    @keyframes gradFlowR{from{background-position:0% 0}to{background-position:200% 0}}
+  @keyframes gradFlowL{from{background-position:200% 0}to{background-position:0% 0}}}
   .ticks{display:none}
   .note{color:var(--effort-hard);font-size:15px;font-weight:700;min-height:21px;margin-top:12px}
   .chips{display:flex;gap:8px;margin-top:14px}
@@ -85,7 +78,7 @@
   .walk button:active{transform:scale(.9)}
   .walk .hint{margin-left:auto;text-align:right;font-size:13px;color:var(--secondary);line-height:1.55}
   .walk .hint b{color:var(--text);font-size:16px}
-  .route{order:5;display:flex;align-items:flex-start;margin:24px 0 6px;overflow-x:auto;padding:8px 4px 6px;scrollbar-width:none;position:relative}
+  .route{display:none;order:5;align-items:flex-start;margin:24px 0 6px;overflow-x:auto;padding:8px 4px 6px;scrollbar-width:none;position:relative}
   .route::-webkit-scrollbar{display:none}
   .route .stop{flex:1;min-width:52px;text-align:center;position:relative;font-size:10px;color:var(--tertiary);line-height:1.35;padding:0 1px}
   .route .stop::before{content:"";display:block;width:9px;height:9px;border-radius:50%;background:var(--canvas);border:2px solid var(--tertiary);margin:0 auto 5px;position:relative;z-index:1}
