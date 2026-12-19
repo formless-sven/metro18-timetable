@@ -28,6 +28,6 @@
     --canvas:#0B0E0A; --surface:#161B15; --ink:#F1F2EC; --ink-raised:#1C221A;
     --well:#232A21; --hairline:#2A3127; --text:#F1F2EC; --secondary:#A4AA9E; --tertiary:#6D7368;
     --effort-max:#F0463E; --accent:#FF3B47; --effort-hard:#FF3B47; --effort-recovery:#3C5A55;
-    --slab:#161B15; --slab-text:#F1F2EC; --slab-secondary:#A4AA9E; --slab-tertiary:#6D7368; --slab-well:rgba(255,255,255,.10); --slab-border:#2A3127; --tab-bg:#10140F; --tab-text:rgba(241,242,236,.55); --tab-border:transparent; --shadow-card:0 6px 16px rgba(0,0,0,.35); --shadow-tab:0 12px 22px rgba(0,0,0,.5);
+    --slab:#161B15; --slab-text:#F1F2EC; --slab-secondary:#A4AA9E; --slab-tertiary:#6D7368; --slab-well:rgba(255,255,255,.10); --slab-border:#2A3127; --tab-bg:#10140F; --tab-text:rgba(241,242,236,.55); --tab-border:rgba(255,255,255,.16); --shadow-card:0 6px 16px rgba(0,0,0,.35); --shadow-tab:0 12px 22px rgba(0,0,0,.5);
   }
 }
