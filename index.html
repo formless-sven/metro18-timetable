@@ -72,11 +72,11 @@
   .chip.zone{color:var(--effort-hard);outline:1.5px solid var(--effort-hard)}
   .firstlast{color:var(--slab-tertiary);font-size:var(--meta);margin-top:16px;letter-spacing:.02em}
   .walk{order:4;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:18px var(--card-padding);margin-top:16px;font-size:14px;box-shadow:var(--shadow-card);transition:background .4s}
-  .walk .lab{color:var(--secondary);font-weight:600}
-  .walk .val{font-weight:700;font-size:var(--figure-s);font-variant-numeric:tabular-nums;min-width:54px;text-align:center;font-stretch:condensed}
+  .walk .lab{color:var(--secondary);font-weight:600;white-space:nowrap}
+  .walk .val{font-weight:700;font-size:var(--figure-s);font-variant-numeric:tabular-nums;min-width:58px;text-align:center;font-stretch:condensed;white-space:nowrap}
   .walk button{width:36px;height:36px;border-radius:50%;border:1px solid var(--hairline);background:var(--surface);color:var(--text);font-size:17px;cursor:pointer;transition:transform .15s var(--ease)}
   .walk button:active{transform:scale(.9)}
-  .walk .hint{margin-left:auto;text-align:right;font-size:13px;color:var(--secondary);line-height:1.55}
+  .walk .hint{margin-left:auto;text-align:right;font-size:13px;color:var(--secondary);line-height:1.55;white-space:nowrap}
   .walk .hint b{color:var(--text);font-size:16px}
   .route{display:none;order:5;align-items:flex-start;margin:24px 0 6px;overflow-x:auto;padding:8px 4px 6px;scrollbar-width:none;position:relative}
   .route::-webkit-scrollbar{display:none}
@@ -99,7 +99,7 @@
   .route .stop.cur::before{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px rgba(230,0,18,.16)}
   .route .stop.dest{color:var(--text);font-weight:600}
   .route .stop.dest::before{border-color:var(--ink);background:var(--ink)}
-  details{order:6;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:20px var(--card-padding);margin-top:16px;transition:background .4s}
+  details{order:6;background:transparent;border:1px solid var(--slab-border);border-radius:var(--r-tile);padding:16px 18px;margin-top:18px;color:var(--slab-text);transition:background .4s}
   summary{font-size:16px;font-weight:700;cursor:pointer;list-style:none}
   summary::-webkit-details-marker{display:none}
   summary::after{content:" ▾";color:var(--secondary)}
@@ -243,20 +243,21 @@ function render(){
     if(firstRender)div.style.animationDelay=(0.12+idx*0.08)+"s";
     idx++;
     let freq="";
-    if(next&&up[1])freq=`约 ${up[1].mins-next.mins} 分钟一班`;
+    if(next&&up[1]&&up[1].mins-next.mins<=20)freq=`约 ${up[1].mins-next.mins} 分钟一班`;
     let html=`<div class="to"><div class="name">开往 ${dir} <small>方向</small></div>${freq?`<div class="freq">${freq}</div>`:""}</div>`;
     if(next){
       const diff=next.mins*60-nowSec;
       const mm=Math.floor(diff/60),ss=diff%60;
       const cls=diff<60?"now":(diff<180?"soon":"");
-      const word=diff<60?"即将到站":(diff<120?"跑两步":(diff<300?"抓紧":"还来得及"));
+      const longWait=diff>=3600;
+      const word=longWait?"首班未发":(diff<60?"即将到站":(diff<120?"跑两步":(diff<300?"抓紧":"还来得及")));
       const span=prev?(next.mins-prev.mins)*60:600;
       const frac=Math.max(0,Math.min(1,1-diff/span));
       const C=2*Math.PI*52;
       html+=`<div class="main">
         <div class="word ${cls}">${word}</div>
-        <div class="bigcd ${cls}">${mm}<span>:</span>${pad(ss)}</div>
-        <div class="nextline">下一班 <b>${next.label}</b>${next.zone?' <em>区间车 · 只到霍营东</em>':''}</div>
+        <div class="bigcd ${cls}">${longWait?next.label.replace(":",'<span>:</span>'):mm+'<span>:</span>'+pad(ss)}</div>
+        <div class="nextline">${longWait?`首班 <b>${next.label}</b> · 还有 ${Math.floor(mm/60)} 小时 ${mm%60} 分`:`下一班 <b>${next.label}</b>`}${next.zone?' <em>区间车 · 只到霍营东</em>':''}</div>
         <div class="bar"><i class="${cls}" style="width:${Math.round(frac*100)}%"></i></div>
         <div class="flow ${dir==="马连洼"?"flow-l":"flow-r"}"><span class="fs">${station}</span><span class="track"><i></i></span><span class="fd">${dir}</span></div>
       </div>`;
@@ -267,7 +268,7 @@ function render(){
       html+=`<div class="note">${next.zone?"⚠ 区间车，终点站霍营东，不到天通苑东":""}</div>`;
       const chips=up.slice(1,4).map(t=>{
         const d=t.mins*60-nowSec;
-        return `<div class="chip${t.zone?" zone":""}">${t.label}<small>${Math.floor(d/60)}分钟后${t.zone?" · 霍营东":""}</small></div>`;
+        const dm=Math.floor(d/60);return `<div class="chip${t.zone?" zone":""}">${t.label}<small>${dm>=60?Math.floor(dm/60)+"小时"+(dm%60)+"分后":dm+"分钟后"}${t.zone?" · 霍营东":""}</small></div>`;
       }).join("");
       if(chips)html+=`<div class="chips">${chips}</div>`;
     }else{
