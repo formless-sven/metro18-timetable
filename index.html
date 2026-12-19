@@ -29,7 +29,7 @@
   
   #dirs{order:3}
   /* hero = 墨色板（ink slab） */
-  .dir{background:var(--slab);color:var(--slab-text);border-radius:var(--r-hero);padding:24px 22px 22px;transition:opacity .35s var(--ease),transform .35s var(--ease)}
+  .dir{background:var(--slab);color:var(--slab-text);border:1px solid var(--slab-border);border-radius:var(--r-hero);padding:24px 22px 22px;box-shadow:var(--shadow-card);transition:opacity .35s var(--ease),transform .35s var(--ease)}
   .dir.switching{opacity:0;transform:translateY(8px)}
   .to{display:flex;justify-content:space-between;align-items:center}
   .to .name{font-size:var(--cap);font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--slab-tertiary)}
@@ -69,7 +69,7 @@
   .chip small{color:var(--slab-tertiary);font-size:var(--cap);font-weight:600;letter-spacing:.09em;text-transform:uppercase;display:block;margin-top:4px}
   .chip.zone{color:var(--effort-hard);outline:1.5px solid var(--effort-hard)}
   .firstlast{color:var(--slab-tertiary);font-size:var(--meta);margin-top:14px}
-  .walk{order:4;display:flex;align-items:center;gap:12px;background:var(--surface);border-radius:var(--r-card);padding:16px var(--card-padding);margin-top:var(--card-gap);font-size:14px;box-shadow:var(--shadow-card);transition:background .4s}
+  .walk{order:4;display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--hairline);border-radius:var(--r-card);padding:16px var(--card-padding);margin-top:var(--card-gap);font-size:14px;box-shadow:var(--shadow-card);transition:background .4s}
   .walk .lab{color:var(--secondary);font-weight:600}
   .walk .val{font-weight:700;font-size:var(--figure-s);font-variant-numeric:tabular-nums;min-width:54px;text-align:center;font-stretch:condensed}
   .walk button{width:36px;height:36px;border-radius:50%;border:1px solid var(--hairline);background:var(--surface);color:var(--text);font-size:17px;cursor:pointer;transition:transform .15s var(--ease)}
@@ -107,8 +107,8 @@
   .m.zone{color:var(--effort-hard);border:1px solid var(--effort-hard)}
   .foot{order:7;color:var(--tertiary);font-size:12px;line-height:1.8;margin-top:16px}
   /* 底部悬浮墨色胶囊（tab capsule） */
-  .bottombar{position:fixed;left:var(--margin);right:var(--margin);bottom:calc(14px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;height:var(--tab-height);display:flex;align-items:center;gap:6px;background:#10140F;border-radius:var(--r-pill);padding:8px;z-index:10;box-shadow:var(--shadow-tab)}
-  .bottombar button{flex:1;height:100%;font-size:17px;letter-spacing:.02em;font-weight:600;border:0;border-radius:var(--r-pill);background:transparent;color:rgba(241,242,236,.55);cursor:pointer;transition:all .35s var(--ease)}
+  .bottombar{position:fixed;left:var(--margin);right:var(--margin);bottom:calc(14px + env(safe-area-inset-bottom));max-width:520px;margin:0 auto;height:var(--tab-height);display:flex;align-items:center;gap:6px;background:var(--tab-bg);border:1px solid var(--tab-border);border-radius:var(--r-pill);padding:8px;z-index:10;box-shadow:var(--shadow-tab)}
+  .bottombar button{flex:1;height:100%;font-size:17px;letter-spacing:.02em;font-weight:600;border:0;border-radius:var(--r-pill);background:transparent;color:var(--tab-text);cursor:pointer;transition:all .35s var(--ease)}
   .bottombar button.on{background:var(--accent);color:#fff;font-weight:800}
   .bottombar button:active{transform:scale(.97)}
 </style>
