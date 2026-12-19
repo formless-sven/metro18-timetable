@@ -145,11 +145,6 @@
   <button id="btnWeekend">双休日</button>
 </div>
 <div class="route" id="route"></div>
-<div class="walk">
-  <span class="lab">步行到站</span>
-  <button id="walkMinus">−</button><span class="val" id="walkVal"></span><button id="walkPlus">＋</button>
-  <span class="hint" id="walkHint"></span>
-</div>
 <div id="dirs"></div>
 <div class="foot">数据来自北京地铁官网 bjsubway.com 逐班次时刻表。</div>
 <nav class="bottombar" id="stationTabs"></nav>
@@ -215,12 +210,12 @@ function renderRoute(){
   _r.style.setProperty("--flow-width",Math.abs(_di-_ci)/_n*100+"%");_r.innerHTML=ROUTE.map(st=>
     `<div class="stop${st===station?" cur":st===keep[station]?" dest":""}">${st}</div>`).join("");
 }
-document.getElementById("walkMinus").onclick=()=>{walkMin=Math.max(0,walkMin-1);localStorage.setItem("m18_walk",walkMin);render();};
-document.getElementById("walkPlus").onclick=()=>{walkMin=Math.min(40,walkMin+1);localStorage.setItem("m18_walk",walkMin);render();};
+document.getElementById("walkMinus")&&(document.getElementById("walkMinus").onclick=()=>{walkMin=Math.max(0,walkMin-1);localStorage.setItem("m18_walk",walkMin);render();};
+document.getElementById("walkPlus")&&(document.getElementById("walkPlus").onclick=()=>{walkMin=Math.min(40,walkMin+1);localStorage.setItem("m18_walk",walkMin);render();};
 
 function render(){
   renderTabs();renderRoute();
-  document.getElementById("walkVal").textContent=walkMin+" 分钟";
+  
   const now=new Date(), pad=n=>String(n).padStart(2,"0");
   document.getElementById("clock").textContent=`${pad(now.getHours())}:${pad(now.getMinutes())}:${pad(now.getSeconds())}`;
   document.getElementById("dateLabel").textContent=`${now.getMonth()+1}月${now.getDate()}日 周${"日一二三四五六"[now.getDay()]} · ${dayType==="weekday"?"工作日":"双休日"}表`;
@@ -273,11 +268,11 @@ function render(){
       const pad2=n=>String(n).padStart(2,"0");
       const leaveLabel=pad2(Math.floor(leaveSec/3600))+":"+pad2(Math.floor(leaveSec%3600/60));
       const dLeave=leaveSec-nowSec;
-      document.getElementById("walkHint").innerHTML=dLeave>0
+      void 0&&0=dLeave>0
         ?`最晚 <b>${leaveLabel}</b> 出门<br>还有 ${Math.floor(dLeave/60)} 分 ${pad2(dLeave%60)} 秒`
         :`<b style="color:var(--acc)">现在就得出门</b><br>否则赶下一班`;
     }else{
-      document.getElementById("walkHint").innerHTML="今日已停运";
+      void 0&&0="今日已停运";
     }
     html+=`<div class="firstlast">首班 ${list[0].label} · 末班 ${list[list.length-1].label}${list[list.length-1].zone?"（区间车至霍营东）":""}</div>`;
     let rows="",curH=null,cells="";
