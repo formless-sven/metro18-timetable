@@ -148,7 +148,8 @@ function render(){
   const nowSec=now.getHours()*3600+now.getMinutes()*60+now.getSeconds();
   const wrap=document.getElementById("dirs");wrap.innerHTML="";
   let idx=0;
-  for(const dir of Object.keys(DATA[station])){
+  const KEEP={"回龙观西大街":"马连洼","上地软件园":"天通苑东"};
+  for(const dir of [KEEP[station]]){
     const list=trains(station,dir,dayType);
     const up=list.filter(t=>t.mins*60>nowSec);
     const next=up[0], prev=next?list[list.indexOf(next)-1]:null;
