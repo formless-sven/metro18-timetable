@@ -175,8 +175,9 @@ const DATA = {
 const STATIONS=Object.keys(DATA);
 let station=new Date().getHours()<13?"回龙观西大街":"上地软件园";
 let walkMin=parseInt(localStorage.getItem("m18_walk")||"8");
-const n0=new Date();
-let dayType=(n0.getDay()===0||n0.getDay()===6)?"weekend":"weekday";
+let dayType="weekday", dayTypeManual=false;
+function autoDayType(){const d=new Date().getDay();return (d===0||d===6)?"weekend":"weekday";}
+dayType=autoDayType();
 let openState={}, firstRender=true;
 
 function parse(s){const o=[];for(const p of s.split(";")){const[h,ms]=p.split(":");for(const m of ms.split(",")){const z=m.endsWith("*"),mm=parseInt(m);o.push({h:+h,m:mm,zone:z,mins:+h*60+mm,label:String(h).padStart(2,"0")+":"+String(mm).padStart(2,"0")});}}return o.sort((a,b)=>a.mins-b.mins);}
@@ -198,8 +199,8 @@ function renderTabs(){
   document.getElementById("btnWeekday").className=dayType==="weekday"?"on":"";
   document.getElementById("btnWeekend").className=dayType==="weekend"?"on":"";
 }
-document.getElementById("btnWeekday").onclick=()=>{dayType="weekday";render();};
-document.getElementById("btnWeekend").onclick=()=>{dayType="weekend";render();};
+document.getElementById("btnWeekday").onclick=()=>{dayType="weekday";dayTypeManual=true;render();};
+document.getElementById("btnWeekend").onclick=()=>{dayType="weekend";dayTypeManual=true;render();};
 
 const ROUTE=["马连洼","上地软件园","东北旺","龙泽西","回龙观西大街","文华路","回龙观东大街","霍营东","天通苑","太平庄","天通苑东"];
 function renderRoute(){
@@ -212,6 +213,7 @@ function renderRoute(){
 }
 
 function render(){
+  if(!dayTypeManual)dayType=autoDayType();
   renderTabs();renderRoute();
   
   const now=new Date(), pad=n=>String(n).padStart(2,"0");
