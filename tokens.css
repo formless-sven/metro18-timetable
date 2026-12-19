@@ -1,0 +1,32 @@
+/* Ribbon Mile 统一 Token —— 源自项目根目录 DESIGN.md（stringers.io/styles/cards/ribbon-mile.md）
+   浅色为设计模式；深色用 DESIGN.md dark 组，跟随系统 prefers-color-scheme */
+:root{
+  /* color · light */
+  --canvas:#F1F2EC; --surface:#FFFFFF; --ink:#10140F; --ink-raised:#1C221A;
+  --well:#E6E9DE; --hairline:#E0E3D8; --text:#10140F; --secondary:#5A6056; --tertiary:#979D91;
+  --citron:#D6F53D;
+  --effort-easy:#1FBFA8; --effort-steady:#D6F53D; --effort-hard:#FF6A33; --effort-max:#E8322A; --effort-recovery:#BFE3DC;
+  --slab:#10140F; --slab-text:#F1F2EC; --slab-secondary:#A4AA9E; --slab-tertiary:#6D7368; --slab-well:rgba(255,255,255,.10);
+  /* typography */
+  --font:-apple-system,"SF Pro","PingFang SC","Microsoft YaHei",sans-serif;
+  --font-figure:-apple-system,"SF Pro","PingFang SC",sans-serif;
+  --billboard:104px; --figure-xl:88px; --figure-l:72px; --figure-m:30px; --figure-s:17px;
+  --screen-title:34px; --card-title:20px; --body:15.5px; --meta:12.5px; --cap:10px; --button:17px;
+  /* rounded */
+  --r-bar:8px; --r-day-bar:11px; --r-tile:20px; --r-map:22px; --r-card:28px; --r-hero:34px; --r-pill:9999px;
+  /* spacing */
+  --margin:20px; --card-padding:20px; --card-gap:14px; --row-gap:7px;
+  --button-height:56px; --icon-button:44px; --tab-height:68px; --bottom-inset:120px;
+  --shadow-card:0 6px 16px rgba(16,20,15,.04);
+  --shadow-tab:0 12px 22px rgba(16,20,15,.28);
+  --ease:cubic-bezier(.16,1,.3,1);
+  --ribbon:linear-gradient(90deg,var(--effort-easy),var(--effort-steady),var(--effort-hard));
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --canvas:#0B0E0A; --surface:#161B15; --ink:#F1F2EC; --ink-raised:#1C221A;
+    --well:#232A21; --hairline:#2A3127; --text:#F1F2EC; --secondary:#A4AA9E; --tertiary:#6D7368;
+    --effort-max:#F0463E; --effort-recovery:#3C5A55;
+    --slab:#161B15; --shadow-card:0 6px 16px rgba(0,0,0,.35); --shadow-tab:0 12px 22px rgba(0,0,0,.5);
+  }
+}
