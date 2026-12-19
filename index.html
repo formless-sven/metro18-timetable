@@ -14,7 +14,7 @@
 <style>
   /* Ribbon Mile 重构：粉笔画布、白卡、墨色 hero 板、effort ribbon 语义色、压缩大数字、expanded caps 标签 */
   *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-  body{background:var(--canvas);color:var(--text);font-family:var(--font);padding:24px var(--margin) var(--bottom-inset);max-width:560px;margin:0 auto;display:flex;flex-direction:column;transition:background .4s,color .4s}
+  body{background:var(--canvas);color:var(--text);font-family:var(--font);padding:calc(24px + env(safe-area-inset-top)) var(--margin) var(--bottom-inset);max-width:560px;margin:0 auto;display:flex;flex-direction:column;transition:background .4s,color .4s}
   @keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   .rise{animation:fadeUp .6s var(--ease) both}
   header{order:1;display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:18px}
