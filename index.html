@@ -210,8 +210,6 @@ function renderRoute(){
   _r.style.setProperty("--flow-width",Math.abs(_di-_ci)/_n*100+"%");_r.innerHTML=ROUTE.map(st=>
     `<div class="stop${st===station?" cur":st===keep[station]?" dest":""}">${st}</div>`).join("");
 }
-document.getElementById("walkMinus")&&(document.getElementById("walkMinus").onclick=()=>{walkMin=Math.max(0,walkMin-1);localStorage.setItem("m18_walk",walkMin);render();};
-document.getElementById("walkPlus")&&(document.getElementById("walkPlus").onclick=()=>{walkMin=Math.min(40,walkMin+1);localStorage.setItem("m18_walk",walkMin);render();};
 
 function render(){
   renderTabs();renderRoute();
