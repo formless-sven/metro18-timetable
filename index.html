@@ -240,7 +240,7 @@ function render(){
     if(next){
       const diff=next.mins*60-nowSec;
       const mm=Math.floor(diff/60),ss=diff%60;
-      const cls=diff<60?"now":(diff<180?"soon":"");
+      const cls=diff<60?"now":(diff<300?"soon":"");
       const longWait=diff>=3600;
       const word=longWait?"首班未发":(diff<60?"即将到站":(diff<120?"跑两步":(diff<300?"抓紧":"还来得及")));
       const span=prev?(next.mins-prev.mins)*60:600;
