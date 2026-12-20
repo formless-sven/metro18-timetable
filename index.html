@@ -49,7 +49,9 @@
   .nextline b{font-size:32px;letter-spacing:-.5px;font-weight:700;color:var(--slab-text);font-variant-numeric:tabular-nums;font-stretch:condensed}
   .nextline em{font-style:normal;color:var(--effort-hard);font-weight:700;font-size:14px}
   .bar{height:10px;border-radius:var(--r-pill);background:var(--slab-well);margin-top:20px;overflow:hidden}
-  .bar i{display:block;height:100%;border-radius:var(--r-pill);background:linear-gradient(90deg,#0A9D4D,#2FD06F,#A8E063);transition:width 1s linear}
+  .bar i{display:block;height:100%;border-radius:var(--r-pill);background:linear-gradient(90deg,#0E8C7A,#1FBFA8,#7FE3CF);transition:width 1s linear,background .45s var(--ease)}
+  .bar i.soon{background:linear-gradient(90deg,#D98A00,#F5A623,#FFD60A)}
+  .bar i.now{background:linear-gradient(90deg,#B3000E,#E60012,#FF6A33)}
   /* 两站之间：线路图式（起点实心红点 — 连线 — 终点空心环，站名在点下） */
   .flow{display:flex;align-items:center;gap:0;margin-top:22px;border-top:1px solid var(--slab-well);padding-top:20px}
   .flow .end{display:flex;flex-direction:row;align-items:center;gap:8px;flex:none}
@@ -248,7 +250,7 @@ function render(){
         <div class="word ${cls}">${word}</div>
         <div class="bigcd ${cls}">${longWait?next.label.replace(":",'<span>:</span>'):mm+'<span>:</span>'+pad(ss)}</div>
         <div class="nextline">${longWait?`首班 <b>${next.label}</b> · 还有 ${Math.floor(mm/60)} 小时 ${mm%60} 分`:`下一班 <b>${next.label}</b>`}${next.zone?' <em>区间车 · 只到霍营东</em>':''}</div>
-        <div class="bar"><i class="${cls}" style="width:${Math.round(frac*100)}%"></i></div>
+        <div class="bar"><i class="${cls}" style="width:${Math.round((1-frac)*100)}%"></i></div>
         <div class="flow ${dir==="马连洼"?"flow-l":"flow-r"}"><span class="end cur"><i class="dot"></i><em>${station}</em></span><span class="track"><i></i></span><span class="end dest"><i class="dot"></i><em>${dir}</em></span></div>
       </div>`;
       const tickN=Math.max(1,Math.round(span/60));
